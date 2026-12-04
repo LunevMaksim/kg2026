@@ -7,11 +7,13 @@ public class Sun implements Drawable {
     private final int x;
     private final int y;
     private final int radius;
+    private final Color color;
 
-    public Sun(int x, int y, int radius) {
+    public Sun(int x, int y, int radius, Color color) {
         this.x = x;
         this.y = y;
         this.radius = radius;
+        this.color = color;
     }
 
     @Override
@@ -20,7 +22,7 @@ public class Sun implements Drawable {
         int centerX = x + radius;
         int centerY = y + radius;
 
-        g.setColor(new Color(255, 223, 0));
+        g.setColor(color);
         g.fillOval(x, y, diameter, diameter);
 
         g.setStroke(new BasicStroke(2));

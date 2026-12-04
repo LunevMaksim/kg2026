@@ -35,30 +35,36 @@ public class DrawPanel extends JPanel {
         int houseX = 25;
         int houseY = 525;
 
-        // 1. Объекты
-        addGameObject(new Sky(1200, 700));
-        addGameObject(new Sun(950, 80, 50));
-        addGameObject(new Ground(650, 1200, 350));
-        addGameObject(new Path(houseX + 105, houseY + 300));
-        addGameObject(new House(houseX, houseY));
-        addGameObject(new Fence(0, 780, 450));
+        addGameObject(new Sky(1200, 700, new Color(135, 206, 235)));
+        addGameObject(new Sun(950, 80, 50, new Color(255, 223, 0)));
+        addGameObject(new Ground(0, 650, 1200, 350, new Color(124, 252, 0)));
+        addGameObject(new Fence(0, 780, 450, new Color(222, 184, 135)));
+        addGameObject(new Path(houseX + 105, houseY + 300, new Color(210, 180, 140)));
+        addGameObject(new House(houseX, houseY, new Color(255, 239, 213), new Color(178, 34, 34)));
 
-        // 2. Облака
+        // Птицы
+        addGameObject(new Bird(100, 150, 2.5, 0.0, Color.BLACK));
+        addGameObject(new Bird(150, 130, 2.7, 0.5, Color.DARK_GRAY));
+        addGameObject(new Bird(220, 170, 2.3, 1.0, Color.BLACK));
+
+        // Дым
+        int chimneyY = houseY - 215;
+        for (int i = 0; i < 6; i++) {
+            addGameObject(new SmokeParticle(
+                    houseX + 235,
+                    chimneyY - i * 35,
+                    chimneyY,
+                    30 + i * 8,
+                    200 - i * 30,
+                    new Color(230, 230, 230)
+            ));
+        }
+        // Облака
         addGameObject(new Cloud(100, 100, 1.0, 1.0));
         addGameObject(new Cloud(-300, 150, 0.8, 0.8));
         addGameObject(new Cloud(600, 80, 1.2, 1.2));
 
-        // 3. Дым из трубы
-        for (int i = 0; i < 6; i++) {
-            addGameObject(new SmokeParticle(houseX + 235, (houseY - 215) - i * 35, 30 + i * 8, 200 - i * 30));
-        }
-
-        // 4. Птицы
-        addGameObject(new Bird(100, 150, 2.5, 0.0));
-        addGameObject(new Bird(150, 130, 2.7, 0.5));
-        addGameObject(new Bird(220, 170, 2.3, 1.0));
-
-        // 5. Деревья
+        // Деревья
         Color[] foliageColors = { new Color(34, 139, 34), new Color(46, 139, 87), new Color(60, 179, 113) };
         Color[] fruitColors = { Color.RED, new Color(255, 215, 0), new Color(255, 140, 0), new Color(147, 112, 219) };
 
@@ -68,7 +74,7 @@ public class DrawPanel extends JPanel {
             addGameObject(new Tree(x, y, foliageColors[random.nextInt(3)], fruitColors[random.nextInt(4)], 10));
         }
 
-        // 6. Кусты
+        // Кусты
         Color[] berryColors = { Color.RED, new Color(75, 0, 130), new Color(220, 20, 60) };
         for (int i = 0; i < 4; i++) {
             int x = 450 + random.nextInt(650);

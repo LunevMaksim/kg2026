@@ -6,15 +6,17 @@ import java.awt.*;
 public class Path implements Drawable {
     private final int x;
     private final int y;
+    private final Color color;
 
-    public Path(int x, int y) {
+    public Path(int x, int y, Color color) {
         this.x = x;
         this.y = y;
+        this.color = color;
     }
 
     @Override
     public void draw(Graphics2D g) {
-        g.setColor(new Color(210, 180, 140));
+        g.setColor(color);
         int[] xPath = {x, x + 80, x + 130, x - 10};
         int[] yPath = {y, y, y + 175, y + 175};
         g.fillPolygon(xPath, yPath, 4);
