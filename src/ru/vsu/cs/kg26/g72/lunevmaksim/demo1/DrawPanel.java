@@ -6,6 +6,8 @@ import ru.vsu.cs.kg26.g72.lunevmaksim.demo1.objects.*;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -14,6 +16,7 @@ public class DrawPanel extends JPanel {
 
     private final List<Drawable> drawables = new ArrayList<>();
     private final List<Updatable> updatables = new ArrayList<>();
+    private House h;
 
     public DrawPanel() {
         initScene();
@@ -26,6 +29,14 @@ public class DrawPanel extends JPanel {
             repaint();
         });
         timer.start();
+        this.addMouseMotionListener(new MouseAdapter() {
+            @Override
+            public void mouseMoved(MouseEvent e) {
+                if (h != null) {
+                    h.setPosition(e.getX(), e.getY());
+                }
+            }
+        });
     }
 
     private void initScene() {
@@ -38,9 +49,16 @@ public class DrawPanel extends JPanel {
         addGameObject(new Sky(1200, 700, new Color(135, 206, 235)));
         addGameObject(new Sun(950, 80, 50, new Color(255, 223, 0)));
         addGameObject(new Ground(0, 650, 1200, 350, new Color(124, 252, 0)));
-        addGameObject(new Fence(0, 780, 450, new Color(222, 184, 135)));
         addGameObject(new Path(houseX + 105, houseY + 300, new Color(210, 180, 140)));
         addGameObject(new House(houseX, houseY, new Color(255, 239, 213), new Color(178, 34, 34)));
+        addGameObject(new Fence(0, 780, 450, new Color(222, 184, 135)));
+
+        int houseTwoX = 800;
+        int houseTwoY = 300;
+        h = new House(houseTwoX, houseTwoY, new Color(255, 239, 213), new Color(178, 34, 34));
+        addGameObject(h);
+
+        addGameObject(new SmokeSource(h.getTube(), 100));
 
         // Птицы
         addGameObject(new Bird(100, 150, 2.5, 0.0, Color.BLACK));

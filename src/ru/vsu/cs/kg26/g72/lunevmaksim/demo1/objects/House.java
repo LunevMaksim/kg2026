@@ -1,14 +1,29 @@
 package ru.vsu.cs.kg26.g72.lunevmaksim.demo1.objects;
 
 import ru.vsu.cs.kg26.g72.lunevmaksim.demo1.models.Drawable;
+import ru.vsu.cs.kg26.g72.lunevmaksim.demo1.models.Positionable;
 
 import java.awt.*;
 
 public class House implements Drawable {
-    private final int x;
-    private final int y;
+    private int x;
+    private int y;
     private final Color wallColor;
     private final Color roofColor;
+
+    public Positionable getTube() {
+        return new Positionable() {
+            @Override
+            public int getX() {
+                return x + 235;
+            }
+
+            @Override
+            public int getY() {
+                return y - 215;
+            }
+        };
+    }
 
     public House(int x, int y, Color wallColor, Color roofColor) {
         this.x = x;
@@ -62,5 +77,10 @@ public class House implements Drawable {
         g.drawRect(winX, winY, 80, 90);
         g.drawLine(winX + 40, winY, winX + 40, winY + 90);
         g.drawLine(winX, winY + 45, winX + 80, winY + 45);
+    }
+
+    public void setPosition(int x, int y) {
+        this.x = x;
+        this.y = y;
     }
 }
